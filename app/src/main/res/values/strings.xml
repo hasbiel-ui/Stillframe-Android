@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Stillframe</string>
+    <string name="accessibility_service_label">Stillframe protection</string>
+    <string name="accessibility_service_description">Detects selected short-video app screens and returns to the home screen when protection is enabled. Screen information is processed locally and is not sent to a server.</string>
+</resources>
