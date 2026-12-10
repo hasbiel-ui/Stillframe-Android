@@ -12,7 +12,7 @@ Stillframe is an Android digital-wellbeing prototype that detects selected short
 - Android Gradle Plugin: 9.5.3.
 - Gradle: 9.6.0.
 - Java / Kotlin target: 17.
-- GitHub Actions builds a debug APK on each push to `main`.
+- GitHub Actions builds and verifies a non-debuggable, sideloadable release APK on each push to `main`.
 
 ## Protection behavior
 
@@ -25,7 +25,7 @@ Instagram and YouTube update their interfaces over time. Their screen detection 
 
 ## Build an APK
 
-Open the **Actions** tab. Run **Android debug APK**, or push a commit to `main`. When the workflow succeeds, open the run and download the `Stillframe-debug-apk` artifact. It contains `app-debug.apk`.
+Open the **Actions** tab and download the `Stillframe-install-apk` artifact from the latest successful **Android install APK** workflow. The artifact contains `app-release.apk`.
 
 ## Install and enable
 
@@ -36,6 +36,10 @@ Open the **Actions** tab. Run **Android debug APK**, or push a commit to `main`.
 5. Return to Stillframe and turn on protection.
 
 Android requires this explicit system-level permission. Stillframe uses accessibility events and visible view identifiers locally. It does not send screen content to a server and has no analytics or network permission.
+
+## Package and signing note
+
+This test build uses the distinct package ID `com.stillframe.mobile` so it can be installed independently of earlier experimental builds. It is signed with the temporary GitHub Actions debug key because no persistent private release key has been configured. Future builds made on a fresh GitHub runner may require uninstalling this test build before installing another build. Do not use this temporary signing setup for a public production release.
 
 ## Privacy and scope
 
