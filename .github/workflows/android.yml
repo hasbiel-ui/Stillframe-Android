@@ -1,4 +1,4 @@
-name: Android debug APK
+name: Android install APK
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build Stillframe debug APK
+    name: Build and verify Stillframe APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -36,13 +36,22 @@ jobs:
         run: |
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
-      - name: Build debug APK
-        run: gradle --no-daemon --stacktrace assembleDebug
+      - name: Build release APK
+        run: gradle --no-daemon --stacktrace assembleRelease
 
-      - name: Upload APK artifact
+      - name: Verify APK package and signature
+        shell: bash
+        run: |
+          APK="app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "$APK" | head -n 8
+          sha256sum "$APK"
+
+      - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: Stillframe-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Stillframe-install-apk
+          path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
